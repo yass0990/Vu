@@ -5,7 +5,7 @@ RAW="https://${R}.githubusercontent.com"
 GH="https://github.com"
 
 opkg update > /dev/null 2>&1
-opkg install wget ca-certificates python3-requests > /dev/null 2>&1
+opkg install wget ca-certificates python3-requests openvpn > /dev/null 2>&1
 
 opkg install enigma2-plugin-extensions-epgimport > /dev/null 2>&1
 opkg install enigma2-plugin-systemplugins-serviceapp exteplayer3 gstplayer > /dev/null 2>&1
@@ -21,6 +21,9 @@ wget -q --no-check-certificate "$GH/davesayers2014/OpenVPN/raw/PY3/enigma2-plugi
 opkg install --force-overwrite /tmp/vpn.ipk > /dev/null 2>&1
 rm -f /tmp/vpn.ipk
 
+wget -q --no-check-certificate "$RAW/biko-73/OsCam_EMU/main/installer.sh" -O - | /bin/sh
+wget -q --no-check-certificate "$RAW/islam-2412/FuryBiss/main/fury/installer.sh" -O - | /bin/sh
+
 opkg clean > /dev/null 2>&1
 sleep 2
-killall -9 enigma2
+init 4; sleep 3; init 3
